@@ -966,11 +966,19 @@ const handleHardcoreToggle = () => {
 
         <div className="bg-card border border-border rounded-2xl p-5 mb-4">
 
-          <h2 className="font-heading font-semibold text-base mb-3">
+          <h2 className="font-heading font-semibold text-base">
 
-            {t(lang, "setup_add_player")}
+            {lang === "en" ? "Who is playing?" : "Wer spielt mit?"}
 
           </h2>
+
+          <p className="font-body text-xs text-muted-foreground mt-1 mb-3">
+
+            {lang === "en"
+              ? "Enter the name of each player one by one (first name or nickname), pick an avatar and tap +. At least 2 players."
+              : "Trage nacheinander den Namen jeder Person ein, die mitspielt (Vorname oder Spitzname), wähle ein Bild und tippe auf +. Mindestens 2 Spieler."}
+
+          </p>
 
 
 
@@ -990,7 +998,11 @@ const handleHardcoreToggle = () => {
 
             <Input
 
-              placeholder={t(lang, "setup_name_placeholder")}
+              placeholder={
+                lang === "en"
+                  ? `Name of player ${players.length + 1}`
+                  : `Name von Spieler ${players.length + 1}`
+              }
 
               value={playerName}
 

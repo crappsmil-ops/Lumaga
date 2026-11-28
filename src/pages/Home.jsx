@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Users, Settings, Layers, Share2, Star } from "lucide-react";
+import { Users, Settings, Share2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DisclaimerModal from "@/components/DisclaimerModal";
 import { InstallAppButton, IosInstallHint } from "@/components/InstallApp";
@@ -187,20 +187,6 @@ export default function Home() {
                 {t(
                   lang,
                   "home_local"
-                )}
-              </Button>
-            </Link>
-
-            <Link to="/mydeck">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full h-14 text-lg font-heading font-bold border-2 border-primary/30 hover:bg-primary/10 rounded-2xl mt-3"
-              >
-                <Layers className="w-5 h-5 mr-2" />
-                {t(
-                  lang,
-                  "mydeck_title"
                 )}
               </Button>
             </Link>

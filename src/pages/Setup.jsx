@@ -24,6 +24,10 @@ import {
 
   Crown,
 
+  Layers,
+
+  ChevronRight,
+
 } from "lucide-react";
 
 
@@ -1410,6 +1414,26 @@ const checking =
             );
 
           })}
+
+          {/* Mein Deck: eigene Karten erstellen (eigene Seite) */}
+          <button
+            type="button"
+            onClick={() => navigate("/mydeck")}
+            className="w-full flex items-center gap-3 rounded-2xl border-2 border-border bg-card p-3.5 text-left"
+          >
+            <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 bg-secondary">
+              <Layers className="w-4 h-4 text-muted-foreground" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-heading font-bold text-sm">{t(lang, "mydeck_title")}</p>
+              <p className="font-body text-xs text-muted-foreground">
+                {lang === "en"
+                  ? "Create your own questions and tasks."
+                  : "Eigene Fragen und Aufgaben erstellen."}
+              </p>
+            </div>
+            <ChevronRight className="w-5 h-5 text-muted-foreground mr-1 shrink-0" />
+          </button>
 
         </div>
 
