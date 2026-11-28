@@ -6,8 +6,9 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 import {
-  ChevronLeft,
+  ChevronRight,
   Bot,
+  Info,
   Crown,
   Lock,
   RotateCcw,
@@ -433,212 +434,133 @@ useEffect(() => {
             Einstellungen
           </h1>
 
-          <p className="text-muted-foreground font-body mb-10">
+          <p className="text-muted-foreground font-body mb-6">
             App-Verwaltung
           </p>
 
-          <Link to="/support">
-            <div className="bg-card border border-border rounded-2xl p-5 mb-4 flex items-center justify-between hover:border-primary/40 transition-colors cursor-pointer">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-white" />
-                </div>
+          {/* Kompakte Kacheln: immer zwei nebeneinander */}
+          <div className="grid grid-cols-2 gap-3">
+            <Link
+              to="/support"
+              className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/40 transition-colors"
+            >
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <Bot className="w-5 h-5 text-white" />
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-heading font-semibold text-base">Support</p>
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+              </div>
+            </Link>
 
-                <p className="font-heading font-semibold text-base">
-                  Support
+            <Link
+              to="/ueber-die-app"
+              className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/40 transition-colors"
+            >
+              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                <Info className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-heading font-semibold text-base leading-tight">
+                  {lang === "en" ? "About the app" : "Über die App"}
                 </p>
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
               </div>
+            </Link>
 
-              <ChevronLeft className="w-5 h-5 text-muted-foreground -rotate-90" />
-            </div>
-          </Link>
-
-          <Link to="/ueber-die-app">
-            <div className="bg-card border border-border rounded-2xl p-5 mb-4 flex items-center justify-between hover:border-primary/40 transition-colors cursor-pointer">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center">
-                  <Lock className="w-5 h-5 text-muted-foreground" />
-                </div>
-                <p className="font-heading font-semibold text-base">Über die App</p>
-              </div>
-              <ChevronLeft className="w-5 h-5 text-muted-foreground -rotate-90" />
-            </div>
-          </Link>
-
-          <div className="bg-card border border-border rounded-2xl p-5 mt-4">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-accent flex items-center justify-center">
-                <Crown className="w-5 h-5 text-white" />
-              </div>
-
-              <div>
-                   <div className="font-heading font-semibold text-base flex items-center gap-1">
-                  {t(
-                    lang,
-                    "local_bundle_title"
-                  )}
-                 <ModeInfoButton
-  title={
-    lang === "en"
-      ? "Included in the bundle"
-      : "Im Bundle enthalten"
-  }
-  features={bundleInfoFeatures}
-  />
-  </div>
-            </div>
-              </div>
-
-            {hasBundle ? (
+            <div className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-heading font-bold text-amber-400">
-                  {t(
-                    lang,
-                    "local_bundle_owned"
-                  )}
-                </span>
-
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={
-                    handleRestore
-                  }
-                  disabled={
-                    restoring ||
-                    !isIAPAvailable()
-                  }
-                  className="gap-1.5"
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Volume2 className="w-5 h-5 text-primary" />
+                </div>
+                <button
+                  onClick={() => {
+                    const next = !soundEnabled;
+                    setSoundEnabled(next);
+                    setSoundEnabledState(next);
+                    if (next) {
+                      playSFX("success");
+                    }
+                  }}
+                  aria-label="Sound umschalten"
+                  role="switch"
+                  aria-checked={soundEnabled}
+                  className={`w-11 h-6 rounded-full transition-all relative shrink-0 ${
+                    soundEnabled ? "bg-primary" : "bg-secondary"
+                  }`}
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-
-                  {restoring
-                    ? t(
-                        lang,
-                        "settings_restoring"
-                      )
-                    : t(
-                        lang,
-                        "settings_restore"
-                      )}
-                </Button>
+                  <div
+                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all ${
+                      soundEnabled ? "left-5.5 translate-x-0.5" : "left-0.5"
+                    }`}
+                  />
+                </button>
               </div>
-            ) : (
-              <>
+              <p className="font-heading font-semibold text-base">
+                {t(lang, "settings_sound")}
+              </p>
+            </div>
+
+            <div className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-accent flex items-center justify-center">
+                  <Crown className="w-5 h-5 text-white" />
+                </div>
+                <ModeInfoButton
+                  title={lang === "en" ? "Included in the bundle" : "Im Bundle enthalten"}
+                  features={bundleInfoFeatures}
+                />
+              </div>
+              <p className="font-heading font-semibold text-base leading-tight">
+                {lang === "en" ? "Bundle" : "Komplettpaket"}
+              </p>
+              {hasBundle ? (
+                <span className="text-sm font-heading font-bold text-amber-400">
+                  {t(lang, "local_bundle_owned")}
+                </span>
+              ) : (
                 <Button
-                  onClick={
-                    handleBuyBundle
-                  }
-                  disabled={
-                    buyingBundle
-                  }
-                  className="w-full bg-gradient-to-r from-amber-500 to-accent hover:opacity-90 text-white gap-2"
+                  onClick={handleBuyBundle}
+                  disabled={buyingBundle}
+                  size="sm"
+                  className="w-full bg-gradient-to-r from-amber-500 to-accent hover:opacity-90 text-white gap-1.5"
+                  aria-label={lang === "en" ? "Unlock bundle" : "Bundle freischalten"}
                 >
                   {buyingBundle ? (
                     <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
-                      <Lock className="w-4 h-4" />
-
-                      {lang === "en"
-                        ? "Unlock bundle"
-                        : "Bundle freischalten"}
-                      {bundlePrice ? ` · ${bundlePrice}` : ""}
+                      <Lock className="w-3.5 h-3.5" />
+                      {bundlePrice || (lang === "en" ? "Unlock" : "Freischalten")}
                     </>
                   )}
                 </Button>
-
-                <button
-                  onClick={
-                    handleRestore
-                  }
-                  disabled={
-                    restoring ||
-                    !isIAPAvailable()
-                  }
-                  className="w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors mt-2"
-                >
-                  {restoring
-                    ? t(
-                        lang,
-                        "settings_restoring"
-                      )
-                    : t(
-                        lang,
-                        "settings_restore"
-                      )}
-                </button>
-              </>
-            )}
-
-            {bundleMsg && (
-              <p className="text-sm text-center font-body mt-3 text-foreground">
-                {bundleMsg}
-              </p>
-            )}
-          </div>
-
-          <div className="bg-card border border-border rounded-2xl p-5 mt-4">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                  <Volume2 className="w-5 h-5 text-primary" />
-                </div>
-
-                <div>
-                  <p className="font-heading font-semibold text-base">
-                    {t(
-                      lang,
-                      "settings_sound"
-                    )}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => {
-                  const next =
-                    !soundEnabled;
-
-                  setSoundEnabled(
-                    next
-                  );
-
-                  setSoundEnabledState(
-                    next
-                  );
-
-                  if (next) {
-                    playSFX(
-                      "success"
-                    );
-                  }
-                }}
-                aria-label="Sound umschalten"
-                role="switch"
-                aria-checked={
-                  soundEnabled
-                }
-                className={`w-11 h-6 rounded-full transition-all relative shrink-0 ${
-                  soundEnabled
-                    ? "bg-primary"
-                    : "bg-secondary"
-                }`}
-              >
-                <div
-                  className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all ${
-                    soundEnabled
-                      ? "left-5.5 translate-x-0.5"
-                      : "left-0.5"
-                  }`}
-                />
-              </button>
+              )}
             </div>
           </div>
 
-          <RecoverySettings />
+          <button
+            onClick={handleRestore}
+            disabled={restoring || !isIAPAvailable()}
+            className="w-full flex items-center justify-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mt-3"
+          >
+            <RotateCcw className="w-3 h-3" />
+            {restoring
+              ? t(lang, "settings_restoring")
+              : lang === "en"
+                ? "Refresh purchase status"
+                : "Kaufstatus aktualisieren"}
+          </button>
+
+          {bundleMsg && (
+            <p className="text-sm text-center font-body mt-2 text-foreground">
+              {bundleMsg}
+            </p>
+          )}
 
           <LumagaIdCard />
+
+          <RecoverySettings />
         </motion.div>
       </div>
     </PullToRefresh>

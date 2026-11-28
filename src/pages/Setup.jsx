@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 import {
 
-  Wine,
+  PartyPopper,
 
   Brain,
 
@@ -74,7 +74,7 @@ const GAME_MODE_OPTIONS = [
 
     id: "classic",
 
-    Icon: Wine,
+    Icon: PartyPopper,
 
     titleKey: "setup_mode_classic",
 

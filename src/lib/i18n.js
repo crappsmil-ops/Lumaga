@@ -113,11 +113,11 @@ export const translations = {
     setup_min_players: "Mindestens 2 Spieler benötigt",
 
     // Trinkgeld
-    beer_title: "Dem Entwickler ein Getränk ausgeben 🥂",
+    beer_title: "Dem Entwickler ein Eis spendieren 🍦",
     beer_desc: "Spendiere dem Entwickler ein Getränk als Dankeschön!",
     beer_button: "Getränk spendieren",
     beer_success: "Danke für das Eis! 🍦 Du bist großartig!",
-    beer_cancelled: "Vielleicht ein andermal 🥂",
+    beer_cancelled: "Vielleicht ein andermal 🍦",
 
     // Wild
     setup_hot_confirm_title: "Wild Modus aktivieren?",
@@ -445,11 +445,11 @@ export const translations = {
     setup_min_players: "At least 2 players required",
 
     // Tips
-    beer_title: "Buy the developer a drink 🥂",
+    beer_title: "Buy the developer an ice cream 🍦",
     beer_desc: "Buy the developer a drink as a thank you!",
     beer_button: "Buy a drink",
     beer_success: "Thanks for the ice cream! 🍦 You are awesome!",
-    beer_cancelled: "Maybe another time 🥂",
+    beer_cancelled: "Maybe another time 🍦",
 
     // Wild
     setup_hot_confirm_title: "Enable Wild Mode?",

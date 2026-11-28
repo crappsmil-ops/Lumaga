@@ -152,7 +152,7 @@ export default function RecoverySettings() {
   }
 
   return (
-    <section className="bg-card border border-border rounded-2xl p-5 mt-8 space-y-4">
+    <section className="bg-card border border-border rounded-2xl p-5 mt-4 space-y-4">
       <div>
         <h2 className="font-heading font-semibold text-lg">
           Käufe wiederherstellen

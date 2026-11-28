@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
-import { Wine, RotateCcw, Home, Beer, Info, Medal } from "lucide-react";
+import { RotateCcw, Home, IceCreamCone, Info, Medal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -152,7 +152,7 @@ export default function Results() {
                 <div className="w-4 h-4 border-2 border-amber-500/40 border-t-amber-500 rounded-full animate-spin" />
               ) : (
                 <>
-                  <Beer className="w-4 h-4 mr-2" />
+                  <IceCreamCone className="w-4 h-4 mr-2" />
                   {beerButtonLabel}
                 </>
               )}
