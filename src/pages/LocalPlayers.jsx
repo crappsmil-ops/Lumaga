@@ -2,17 +2,13 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { Capacitor } from "@capacitor/core";
 
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import {
-
-  ChevronLeft,
 
   Plus,
 
   X,
-
-  Pencil,
 
   Lock,
 
@@ -32,7 +28,6 @@ import HotModeGate from "@/components/game/HotModeGate";
 
 import HardcoreModeGate from "@/components/game/HardcoreModeGate";
 
-import ModeInfoButton from "@/components/game/ModeInfoButton";
 
 import Paywall from "@/components/game/Paywall";
 
@@ -57,7 +52,6 @@ import { useLocalPlayerSession } from "@/lib/LocalPlayerSessionContext";
 import { useLanguage } from "@/lib/LanguageContext";
 
 import { t } from "@/lib/i18n";
-import { jsx } from "react/jsx-runtime";
 
 
 
@@ -1182,75 +1176,6 @@ const handleHardcoreToggle = () => {
 
 
 
-            <Link to="/mydeck" className="block mb-6">
-
-              <div className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border-2 border-border bg-card transition-colors hover:border-primary/40 hover:bg-primary/5">
-
-                <div className="flex items-center gap-3">
-
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-
-                    <Pencil className="w-4 h-4 text-white" />
-
-                  </div>
-
-
-
-                  <div className="text-left">
-
-                    <p className="font-heading font-bold text-sm flex items-center gap-1">
-
-                      {t(lang, "mydeck_title")}
-
-                      <ModeInfoButton
-
-                        title={t(lang, "info_custom_title")}
-
-                        features={[
-
-                          t(lang, "info_custom_1"),
-
-                          t(lang, "info_custom_2"),
-
-                          t(lang, "info_custom_3"),
-
-                          t(lang, "info_custom_4"),
-
-                        ]}
-
-                      />
-
-                    </p>
-
-                    <p className="text-xs text-muted-foreground font-body">
-
-                      {isCustomPremium
-
-                        ? t(lang, "mydeck_count", deckCount)
-
-                        : t(lang, "custom_locked_desc")}
-
-                    </p>
-
-                  </div>
-
-                </div>
-
-
-
-                {isCustomPremium ? (
-
-                  <ChevronLeft className="w-5 h-5 text-muted-foreground -rotate-90" />
-
-                ) : (
-
-                  <Lock className="w-4 h-4 text-primary" />
-
-                )}
-
-              </div>
-
-            </Link>
 
           </>
 

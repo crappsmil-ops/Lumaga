@@ -26,6 +26,8 @@ import "@/index.css";
 const CHUNK_RELOAD_KEY = "lumaga_chunk_reload_at";
 
 function reloadAfterUpdate() {
+  // Ohne Verbindung hilft Neuladen nicht (und würde sich wiederholen).
+  if (navigator.onLine === false) return false;
   try {
     const last = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0);
     if (Date.now() - last < 10000) return false; // keine Neulade-Schleife

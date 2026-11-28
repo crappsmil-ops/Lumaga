@@ -1157,81 +1157,7 @@ if (
 
 
 
-        <div
-          className={`rounded-2xl border-2 px-3.5 py-3 mb-5 ${
-            hasPartyPass
-              ? "border-primary/50 bg-primary/10"
-              : "border-border bg-card"
-          }`}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
-              <Crown className="w-4 h-4 text-primary" />
-            </div>
 
-            <div className="min-w-0 flex-1">
-              <p className="font-heading font-bold text-sm">24h Party Pass</p>
-              <p className="font-body text-xs text-muted-foreground">
-                {lang === "en"
-                  ? "All premium modes for 24 h · up to 8 players · no subscription"
-                  : "Alle Premium-Modi für 24 Std. · bis 8 Spieler · kein Abo"}
-              </p>
-            </div>
-
-            {hasPartyPass ? (
-              <div className="text-right shrink-0">
-                <p className="font-heading font-bold text-sm text-primary">
-                  {formatPartyPassTime(partyPassRemainingMs)}
-                </p>
-                <p className="font-body text-[11px] text-primary">
-                  {lang === "en" ? "active" : "aktiv"}
-                </p>
-              </div>
-            ) : (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="shrink-0"
-                aria-label={lang === "en" ? "Buy 24h Party Pass for €3.99" : "24h Party Pass für 3,99 € kaufen"}
-                disabled={
-                  purchasing ||
-                  premiumStatusLoading ||
-                  (isWebStore && webPartyPassVerificationError) ||
-                  (!isWebStore && !isNativeStore)
-                }
-                onClick={() => {
-                  setPartyPassPurchaseMessage("");
-                  setPartyPassPriceError("");
-                  if (isWebStore) {
-                    void handleWebPartyPassCheckout();
-                  } else {
-                    setShowPartyPassPaywall(true);
-                  }
-                }}
-              >
-                {purchasing && isWebStore
-                  ? "…"
-                  : isWebStore
-                    ? (lang === "en" ? "€3.99" : "3,99 €")
-                    : (lang === "en" ? "Soon" : "Bald")}
-              </Button>
-            )}
-          </div>
-
-          {isWebStore && webPartyPassVerificationError && (
-            <p role="status" className="font-body text-xs text-destructive mt-2">
-              {lang === "en"
-                ? "Purchase status unavailable. Please reopen Lumaga to retry."
-                : "Kaufstatus derzeit nicht prüfbar. Öffne Lumaga erneut, um es noch einmal zu versuchen."}
-            </p>
-          )}
-          {isWebStore && partyPassPurchaseMessage && (
-            <p role="alert" className="font-body text-xs text-destructive mt-2">
-              {partyPassPurchaseMessage}
-            </p>
-          )}
-        </div>
 
 
         <div className="flex flex-col gap-3">
@@ -1414,6 +1340,82 @@ const checking =
             <ChevronRight className="w-5 h-5 text-muted-foreground mr-1 shrink-0" />
           </button>
 
+        </div>
+
+        <div
+          className={`w-3/4 rounded-2xl border-2 px-3.5 py-3 mt-3 ${
+            hasPartyPass
+              ? "border-primary/50 bg-primary/10"
+              : "border-border bg-card"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
+              <Crown className="w-4 h-4 text-primary" />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="font-heading font-bold text-sm">24h Party Pass</p>
+              <p className="font-body text-xs text-muted-foreground">
+                {lang === "en"
+                  ? "All premium modes for 24 h · no subscription"
+                  : "Alle Premium-Modi für 24 Std. · kein Abo"}
+              </p>
+            </div>
+
+            {hasPartyPass ? (
+              <div className="text-right shrink-0">
+                <p className="font-heading font-bold text-sm text-primary">
+                  {formatPartyPassTime(partyPassRemainingMs)}
+                </p>
+                <p className="font-body text-[11px] text-primary">
+                  {lang === "en" ? "active" : "aktiv"}
+                </p>
+              </div>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="shrink-0"
+                aria-label={lang === "en" ? "Buy 24h Party Pass for €3.99" : "24h Party Pass für 3,99 € kaufen"}
+                disabled={
+                  purchasing ||
+                  premiumStatusLoading ||
+                  (isWebStore && webPartyPassVerificationError) ||
+                  (!isWebStore && !isNativeStore)
+                }
+                onClick={() => {
+                  setPartyPassPurchaseMessage("");
+                  setPartyPassPriceError("");
+                  if (isWebStore) {
+                    void handleWebPartyPassCheckout();
+                  } else {
+                    setShowPartyPassPaywall(true);
+                  }
+                }}
+              >
+                {purchasing && isWebStore
+                  ? "…"
+                  : isWebStore
+                    ? (lang === "en" ? "€3.99" : "3,99 €")
+                    : (lang === "en" ? "Soon" : "Bald")}
+              </Button>
+            )}
+          </div>
+
+          {isWebStore && webPartyPassVerificationError && (
+            <p role="status" className="font-body text-xs text-destructive mt-2">
+              {lang === "en"
+                ? "Purchase status unavailable. Please reopen Lumaga to retry."
+                : "Kaufstatus derzeit nicht prüfbar. Öffne Lumaga erneut, um es noch einmal zu versuchen."}
+            </p>
+          )}
+          {isWebStore && partyPassPurchaseMessage && (
+            <p role="alert" className="font-body text-xs text-destructive mt-2">
+              {partyPassPurchaseMessage}
+            </p>
+          )}
         </div>
 
 

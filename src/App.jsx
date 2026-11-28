@@ -11,7 +11,7 @@ import { PARTY_MODE_PURCHASES } from '@/lib/products';
 import { Capacitor } from '@capacitor/core';
 import { TabHistoryProvider } from '@/lib/TabHistoryContext';
 import { GameResultsProvider } from '@/lib/GameResultsContext';
-import { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component, useEffect } from "react";
 import TransitionLayout from '@/components/TransitionLayout';
 import { PurchaseConsentHost } from '@/components/WithdrawalConsent';
 
@@ -30,6 +30,33 @@ const WerWuerdeGame = lazy(() => import("@/pages/WerWuerdeGame"));
 const BluffWahrheitGame = lazy(() => import("@/pages/BluffWahrheitGame"));
 const UeberDieApp = lazy(() => import("@/pages/UeberDieApp"));
 const Datenschutz = lazy(() => import("@/pages/Datenschutz"));
+
+// Alle Seiten kurz nach dem Start still im Hintergrund laden, damit ein
+// Tipp auf Tabs/Zurück nie auf das Netz warten muss (schlechter Empfang).
+const PAGE_PREFETCH = [
+  () => import("@/pages/Home"),
+  () => import("@/pages/Setup"),
+  () => import("@/pages/LocalPlayers"),
+  () => import("@/pages/Settings"),
+  () => import("@/pages/MyDeck"),
+  () => import("@/pages/Game"),
+  () => import("@/pages/Results"),
+  () => import("@/pages/WerWuerdeGame"),
+  () => import("@/pages/WerKenntWenGame"),
+  () => import("@/pages/BluffWahrheitGame"),
+  () => import("@/pages/PantomimeGame"),
+  () => import("@/pages/IchHabeNochNieGame"),
+  () => import("@/pages/Support"),
+  () => import("@/pages/UeberDieApp"),
+  () => import("@/pages/Datenschutz"),
+];
+
+function prefetchPages() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  for (const load of PAGE_PREFETCH) {
+    load().catch(() => {});
+  }
+}
 
 const SuspenseFallback = () => (
   <div className="fixed inset-0 flex items-center justify-center">
@@ -204,6 +231,14 @@ function ClassicModeRoute({ children }) {
 
 // Lumaga hat keine Anmeldung: Die Routen werden direkt angezeigt.
 const AppRoutes = () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+      idle(prefetchPages);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <Suspense fallback={<SuspenseFallback />}>
       <Routes>
