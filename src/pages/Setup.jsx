@@ -90,8 +90,8 @@ const GAME_MODE_OPTIONS = [
     en: "Who Would…?",
   },
   desc: {
-    de: "Wer würde das am ehesten tun? Stimmt gemeinsam ab!",
-    en: "Who would most likely do it? Vote together!",
+    de: "Wer würde das am ehesten tun? Stimmt ab!",
+    en: "Who would most likely do it? Vote!",
   },
 },
 
