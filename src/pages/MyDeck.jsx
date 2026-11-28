@@ -654,63 +654,6 @@ const hasRequiredWkwOptions = () =>
     }, 3000);
   };
 
-  const handleRestoreOnly =
-    async () => {
-      if (buying) {
-        return;
-      }
-
-      setBuying(true);
-      setMsg("");
-
-      try {
-        const restored =
-          await restorePurchases();
-
-        const active =
-          restored?.customerInfo
-            ?.entitlements
-            ?.active || {};
-
-        if (
-          active.mein_deck
-        ) {
-          if (IS_WEB) {
-            revalidateWebPurchase();
-          } else {
-            setIsCustomPremium(true);
-          }
-
-          setMsg(
-            lang === "de"
-              ? "Kauf erfolgreich wiederhergestellt."
-              : "Purchase restored successfully."
-          );
-
-          return;
-        }
-
-        setMsg(
-          lang === "de"
-            ? "Für Mein Deck wurde auf diesem Store-Konto kein früherer Kauf gefunden."
-            : "No previous My Deck purchase was found for this store account."
-        );
-      } catch (error) {
-        console.error(
-          "Mein Deck Restore Fehler:",
-          error
-        );
-
-        setMsg(
-          lang === "de"
-            ? "Kauf konnte nicht wiederhergestellt werden."
-            : "Purchase could not be restored."
-        );
-      } finally {
-        setBuying(false);
-      }
-    };
-
   const handleBuy = async () => {
     setBuying(true);
     setMsg("");
@@ -867,24 +810,6 @@ const hasRequiredWkwOptions = () =>
                     )}
                   </>
                 )}
-              </Button>
-
-              <Button
-                onClick={
-                  handleRestoreOnly
-                }
-                disabled={
-                  buying ||
-                  !isIAPAvailable()
-                }
-                variant="outline"
-                className="w-full mt-3 rounded-xl"
-              >
-                <Download className="w-4 h-4 mr-2" />
-
-                {lang === "de"
-                  ? "Kauf wiederherstellen"
-                  : "Restore purchase"}
               </Button>
 
               {msg && (
