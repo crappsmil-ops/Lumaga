@@ -90,8 +90,8 @@ const GAME_MODE_OPTIONS = [
     en: "Who Would…?",
   },
   desc: {
-    de: "Wer aus der Gruppe würde das am ehesten tun? Stimmt gemeinsam ab!",
-    en: "Who in your group would most likely do it? Vote together!",
+    de: "Wer würde das am ehesten tun? Stimmt gemeinsam ab!",
+    en: "Who would most likely do it? Vote together!",
   },
 },
 
@@ -1158,100 +1158,79 @@ if (
 
 
         <div
-          className={`rounded-2xl border-2 p-4 mb-6 ${
+          className={`rounded-2xl border-2 px-3.5 py-3 mb-5 ${
             hasPartyPass
               ? "border-primary/50 bg-primary/10"
               : "border-border bg-card"
           }`}
         >
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
-              <Crown className="w-5 h-5 text-primary" />
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
+              <Crown className="w-4 h-4 text-primary" />
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-heading font-bold">
-                  24h Party Pass
-                </p>
-
-               <span className="font-heading font-bold text-primary shrink-0">
-  {hasPartyPass
-    ? formatPartyPassTime(
-        partyPassRemainingMs
-      )
-      : ""}
-</span>
-              </div>
-
-              <p className="font-body text-xs text-muted-foreground mt-1">
+              <p className="font-heading font-bold text-sm">24h Party Pass</p>
+              <p className="font-body text-xs text-muted-foreground">
                 {lang === "en"
-                  ? "Unlock all premium game modes for 24 hours and play locally with up to 8 players."
-                  : "Schaltet alle Premium-Spielmodi für 24 Stunden frei und erlaubt lokale Runden mit bis zu 8 Spielern."}
+                  ? "All premium modes for 24 h · up to 8 players · no subscription"
+                  : "Alle Premium-Modi für 24 Std. · bis 8 Spieler · kein Abo"}
               </p>
-
-              {hasPartyPass ? (
-                <p className="font-heading font-semibold text-xs text-primary mt-3">
-                  {lang === "en"
-                    ? "Party Pass active"
-                    : "Party Pass aktiv"}
-                </p>
-              ) : (
-                <>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full mt-3"
-                    disabled={
-                      purchasing ||
-                      premiumStatusLoading ||
-                      (isWebStore && webPartyPassVerificationError) ||
-                      (!isWebStore && !isNativeStore)
-                    }
-                    onClick={() => {
-                      setPartyPassPurchaseMessage("");
-                      setPartyPassPriceError("");
-                      if (isWebStore) {
-                        void handleWebPartyPassCheckout();
-                      } else {
-                        setShowPartyPassPaywall(true);
-                      }
-                    }}
-                  >
-                    {purchasing && isWebStore
-                      ? (lang === "en" ? "Opening checkout…" : "Kauf wird geöffnet…")
-                      : isWebStore
-                        ? (lang === "en"
-                            ? "Buy 24h Party Pass · €3.99"
-                            : "24h Party Pass kaufen · 3,99 €")
-                        : (lang === "en"
-                            ? "24h Party Pass – coming soon"
-                            : "24h Party Pass – in Vorbereitung")}
-                  </Button>
-                  {isWebStore && (
-                    <p className="font-body text-xs text-muted-foreground mt-2">
-                      {lang === "en"
-                        ? "One-time payment · No subscription · Ends automatically after 24 hours"
-                        : "Einmalzahlung · Kein Abo · Endet automatisch nach 24 Stunden"}
-                    </p>
-                  )}
-                </>
-              )}
-
-              {isWebStore && webPartyPassVerificationError && (
-                <p role="status" className="font-body text-xs text-destructive mt-2">
-                  {lang === "en"
-                    ? "Purchase status unavailable. Please reopen Lumaga to retry."
-                    : "Kaufstatus derzeit nicht prüfbar. Öffne Lumaga erneut, um es noch einmal zu versuchen."}
-                </p>
-              )}
-              {isWebStore && partyPassPurchaseMessage && (
-                <p role="alert" className="font-body text-xs text-destructive mt-2">
-                  {partyPassPurchaseMessage}
-                </p>
-              )}
             </div>
+
+            {hasPartyPass ? (
+              <div className="text-right shrink-0">
+                <p className="font-heading font-bold text-sm text-primary">
+                  {formatPartyPassTime(partyPassRemainingMs)}
+                </p>
+                <p className="font-body text-[11px] text-primary">
+                  {lang === "en" ? "active" : "aktiv"}
+                </p>
+              </div>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="shrink-0"
+                aria-label={lang === "en" ? "Buy 24h Party Pass for €3.99" : "24h Party Pass für 3,99 € kaufen"}
+                disabled={
+                  purchasing ||
+                  premiumStatusLoading ||
+                  (isWebStore && webPartyPassVerificationError) ||
+                  (!isWebStore && !isNativeStore)
+                }
+                onClick={() => {
+                  setPartyPassPurchaseMessage("");
+                  setPartyPassPriceError("");
+                  if (isWebStore) {
+                    void handleWebPartyPassCheckout();
+                  } else {
+                    setShowPartyPassPaywall(true);
+                  }
+                }}
+              >
+                {purchasing && isWebStore
+                  ? "…"
+                  : isWebStore
+                    ? (lang === "en" ? "€3.99" : "3,99 €")
+                    : (lang === "en" ? "Soon" : "Bald")}
+              </Button>
+            )}
           </div>
+
+          {isWebStore && webPartyPassVerificationError && (
+            <p role="status" className="font-body text-xs text-destructive mt-2">
+              {lang === "en"
+                ? "Purchase status unavailable. Please reopen Lumaga to retry."
+                : "Kaufstatus derzeit nicht prüfbar. Öffne Lumaga erneut, um es noch einmal zu versuchen."}
+            </p>
+          )}
+          {isWebStore && partyPassPurchaseMessage && (
+            <p role="alert" className="font-body text-xs text-destructive mt-2">
+              {partyPassPurchaseMessage}
+            </p>
+          )}
         </div>
 
 
