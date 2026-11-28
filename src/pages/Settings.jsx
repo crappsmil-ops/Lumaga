@@ -453,54 +453,6 @@ useEffect(() => {
               </div>
             </Link>
 
-            <Link
-              to="/ueber-die-app"
-              className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/40 transition-colors"
-            >
-              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                <Info className="w-5 h-5 text-muted-foreground" />
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-heading font-semibold text-base leading-tight">
-                  {lang === "en" ? "About the app" : "Über die App"}
-                </p>
-                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
-              </div>
-            </Link>
-
-            <div className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Volume2 className="w-5 h-5 text-primary" />
-                </div>
-                <button
-                  onClick={() => {
-                    const next = !soundEnabled;
-                    setSoundEnabled(next);
-                    setSoundEnabledState(next);
-                    if (next) {
-                      playSFX("success");
-                    }
-                  }}
-                  aria-label="Sound umschalten"
-                  role="switch"
-                  aria-checked={soundEnabled}
-                  className={`w-11 h-6 rounded-full transition-all relative shrink-0 ${
-                    soundEnabled ? "bg-primary" : "bg-secondary"
-                  }`}
-                >
-                  <div
-                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all ${
-                      soundEnabled ? "left-5.5 translate-x-0.5" : "left-0.5"
-                    }`}
-                  />
-                </button>
-              </div>
-              <p className="font-heading font-semibold text-base">
-                {t(lang, "settings_sound")}
-              </p>
-            </div>
-
             <div className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-accent flex items-center justify-center">
@@ -537,6 +489,54 @@ useEffect(() => {
                 </Button>
               )}
             </div>
+
+            <div className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Volume2 className="w-5 h-5 text-primary" />
+                </div>
+                <button
+                  onClick={() => {
+                    const next = !soundEnabled;
+                    setSoundEnabled(next);
+                    setSoundEnabledState(next);
+                    if (next) {
+                      playSFX("success");
+                    }
+                  }}
+                  aria-label="Sound umschalten"
+                  role="switch"
+                  aria-checked={soundEnabled}
+                  className={`w-11 h-6 rounded-full transition-all relative shrink-0 ${
+                    soundEnabled ? "bg-primary" : "bg-secondary"
+                  }`}
+                >
+                  <div
+                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all ${
+                      soundEnabled ? "left-5.5 translate-x-0.5" : "left-0.5"
+                    }`}
+                  />
+                </button>
+              </div>
+              <p className="font-heading font-semibold text-base">
+                {t(lang, "settings_sound")}
+              </p>
+            </div>
+
+            <Link
+              to="/ueber-die-app"
+              className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/40 transition-colors"
+            >
+              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                <Info className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-heading font-semibold text-base leading-tight">
+                  {lang === "en" ? "About the app" : "Über die App"}
+                </p>
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+              </div>
+            </Link>
           </div>
 
           <button
